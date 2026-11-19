@@ -1,5 +1,11 @@
+
 .Dashboard-page {
-    background-color: rgb(190, 229, 235);
-    min-height: calc(100vh - 72px);
-    padding: 24px;
+    width: 100%;
+}
+
+.Dashboard-page h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 24px;
 }
