@@ -1,14 +1,21 @@
 import Sidebar from '../components/layout/Sidebar.jsx'
+import Header from '../components/layout/Header.jsx'
+
+import './MainLayout.css'
 
 function MainLayout({children}) {
     return (
         <div className='main__layout'>
-            
+
             <Sidebar />
 
-            <main className='main__layout-content'>
-                {children}
-            </main>
+            <div className='main__layout-right'>
+                <Header />
+
+                <main className='main__layout-content'>
+                    {children}
+                </main>
+            </div>
 
         </div>
     );

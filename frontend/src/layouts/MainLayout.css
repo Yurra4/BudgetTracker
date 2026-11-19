@@ -1,0 +1,17 @@
+.main__layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main__layout-right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.main__layout-content {
+    flex: 1;
+    min-width: 0;
+}

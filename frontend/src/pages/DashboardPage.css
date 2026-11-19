@@ -1,0 +1,5 @@
+.Dashboard-page {
+    background-color: rgb(190, 229, 235);
+    min-height: calc(100vh - 72px);
+    padding: 24px;
+}

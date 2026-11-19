@@ -1,9 +1,11 @@
+import './SummaryCard.css';
+
 function SummaryCard() {
     return (
-        <div>
-            HRESFDJFGPO
+        <div className='SummaryCard'>
+            <h1>dsfcdojcvjosssdjiov</h1>
         </div>
     )
 }
 
-export default SummaryCard
+export default SummaryCard;

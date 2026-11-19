@@ -1,5 +1,5 @@
 import MainLayout from './layouts/MainLayout'
-import DashboardPage from './pages/DashboardPage'
+import DashboardPage from './pages/DashboardPage.jsx'
 
 import './App.css'
 
