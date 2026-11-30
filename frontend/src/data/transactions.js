@@ -3,7 +3,7 @@ const transactions = [
     {
         id: 1,
         title: "Зарплата",
-        amount: 15000,
+        amount: 10000,
         type: "income",
         category: "Зарплата",
         date: "2026-11-01"
