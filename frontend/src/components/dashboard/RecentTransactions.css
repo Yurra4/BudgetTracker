@@ -1,0 +1,214 @@
+/* Основна біла картка блоку */
+.recent-transactions {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+/* Верхній рядок: заголовок і посилання "Всі транзакції" */
+.recent-transactions__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recent-transactions__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.recent-transactions__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #10b981;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.recent-transactions__link:hover {
+  opacity: 0.8;
+}
+
+.recent-transactions__arrow {
+  width: 16px;
+  height: 16px;
+}
+
+/* Таблиця */
+.recent-transactions__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.recent-transactions__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.recent-transactions__table th {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ca3af;
+  padding: 12px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  white-space: nowrap;
+}
+
+.recent-transactions__table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 14px;
+  color: #374151;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.recent-transactions__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.recent-transactions__table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.col-checkbox {
+  width: 36px;
+}
+
+.col-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+/* Комірка з іконкою та назвою */
+.tx-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tx-name__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tx-icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tx-name__text {
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Бейджі категорій */
+.tx-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tx-badge--food {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.tx-badge--salary {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.tx-badge--transport {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.tx-badge--entertainment {
+  background-color: #f3e8ff;
+  color: #7e22ce;
+}
+
+.tx-badge--other {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Сума */
+.tx-amount {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tx-amount--income {
+  color: #10b981;
+}
+
+.tx-amount--expense {
+  color: #f43f5e;
+}
+
+/* Бейдж типу */
+.tx-type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tx-type--income {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.tx-type--expense {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+/* Дата */
+.tx-date {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Кнопка дій */
+.col-action {
+  text-align: right;
+}
+
+.tx-action-btn {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.tx-action-btn:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+}

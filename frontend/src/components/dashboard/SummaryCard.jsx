@@ -1,6 +1,7 @@
 import React from 'react';
 import './SummaryCard.css';
 
+
 const SummaryCard = ({
   title,
   amount,

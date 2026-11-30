@@ -5,8 +5,12 @@ import IncomeExpenseChart from "../components/dashboard/IncomeExpenseChart";
 import AddTransactionModal from "../components/dashboard/AddTransactionModal";
 import TransactionModalWindow from "../components/modals/TransactionModalWindow";
 import ExpenseBreakdown from "../components/dashboard/ExpenseBreakdown.jsx"
-
+import RecentTransactions from "../components/dashboard/RecentTransactions.jsx"
 import CloseTransactionBtn from "./../assets/icons/x.svg"
+
+import arrowUpIcon from './../assets/icons/arrow_up.svg';
+import arrowDownIcon from './../assets/icons/arrow_down.svg';
+import walletIcon from './../assets/icons/wallet_logo.svg';
 
 import './DashboardPage.css';
 
@@ -27,6 +31,7 @@ function DashboardPage() {
                         percentage={12}
                         isPositive={true}
                         variant="income"
+                        icon = {<img src={arrowUpIcon} alt="Доходи" />}
                     />
 
                     <SummaryCard
@@ -35,12 +40,14 @@ function DashboardPage() {
                         percentage={5}
                         isPositive={false}
                         variant="expense"
+                        icon = {<img src={arrowDownIcon} alt="Витрати" />}
                     />
 
                     <SummaryCard
                         title="Баланс"
                         amount={8500}
                         variant="balance"
+                        icon = {<img src={walletIcon} alt="Баланс" />}
                     />
 
                 </div>
@@ -56,6 +63,8 @@ function DashboardPage() {
             <IncomeExpenseChart></IncomeExpenseChart> 
             <ExpenseBreakdown></ExpenseBreakdown>
         </div>
+
+        <RecentTransactions></RecentTransactions>
 
         {isModalOpen && (
             <TransactionModalWindow
