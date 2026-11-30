@@ -6,8 +6,8 @@
 }
 
 .main__layout-right {
-  width: 250px;
-  flex-shrink: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .main__layout-content {
@@ -15,4 +15,5 @@
   padding: 32px;
   overflow-y: auto;
   text-align: left;
+  min-width: 0;
 }

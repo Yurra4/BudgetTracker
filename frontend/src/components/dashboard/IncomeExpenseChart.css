@@ -1,0 +1,5 @@
+.IncomeExpenseChart {
+    display: flex;
+    width: calc(100% - 430px);
+    background-color: rgb(13, 221, 41);
+}

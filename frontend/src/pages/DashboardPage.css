@@ -1,11 +1,30 @@
 
 .Dashboard-page {
     width: 100%;
+    min-width: 0;
+    
 }
 
-.Dashboard-page h1 {
-    font-size: 28px;
-    font-weight: 700;
-    color: #111827;
-    margin-bottom: 24px;
+.dashboard-top {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-middle {
+    margin-top: 20px;
+    display: flex;
+    width: 100%;
+    height: 328px;
+    gap: 20px;
 }

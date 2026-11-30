@@ -6,8 +6,9 @@ import './App.css'
 function App() {
   return (
     <>
-      <MainLayout />
-      <DashboardPage />
+      <MainLayout>
+        <DashboardPage />
+      </MainLayout>
     </>
   )
 }

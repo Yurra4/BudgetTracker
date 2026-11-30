@@ -1,0 +1,17 @@
+
+# React / Vite
+node_modules/
+dist/
+
+# .NET
+**/bin/
+**/obj/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/

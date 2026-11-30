@@ -1,0 +1,22 @@
+.AddTransactionModal-btn {
+    display: flex;
+    justify-content: center;
+    font-size: 14px;
+    height: 49px;
+    width: 13%;
+    padding: 12px;
+    background-color: #08A372;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: aliceblue;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    cursor: pointer;
+}
+
+.AddTransactionModal-btn:hover{
+    background-color: #59d3ac;
+}

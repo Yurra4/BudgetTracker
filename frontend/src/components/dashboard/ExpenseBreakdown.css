@@ -1,0 +1,5 @@
+.ExpenseBreakdown {
+    display: flex;
+    width: 430px;
+    background-color: aquamarine;
+}
