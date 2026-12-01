@@ -2,8 +2,8 @@
 .sidebar {
     width: 245px;
     height: 100vh;
-    background-color: #ffffff;
-    border-right: 1px solid #eef2f0;
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     padding: 24px 16px;
@@ -12,9 +12,10 @@
     position: sticky;
     top: 0;
     user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Блок логотипа (вирівнює іконку М і текст по одній лінії) */
+/* Блок логотипа */
 .sidebar__logo {
     display: flex;
     align-items: center;
@@ -23,7 +24,6 @@
     margin-bottom: 28px;
 }
 
-/* Logo icon */
 .sidebar__logo-icon {
     width: 37px;
     height: 32px;
@@ -31,28 +31,25 @@
     flex-shrink: 0;
 }
 
-/* Текст логотипа */
 .sidebar__logo-text {
     font-size: 20px;
     font-weight: 700;
-    color: #1e293b;
+    color: var(--text-main);
     letter-spacing: -0.02em;
     line-height: 1;
 }
 
-/* Navigation (flex: 1 штовхає нижню картку до самого низу) */
+/* Navigation */
 .sidebar__navigation {
     flex: 1;
 }
 
-/* Navigation all buttons */
 .sidebar__menu {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-/* button */
 .sidebar__menu-item {
     width: 100%;
     min-height: 46px;
@@ -65,7 +62,7 @@
     border-radius: 9px;
     background-color: transparent;
 
-    color: #64736a;
+    color: var(--text-muted);
     font-family: inherit;
     font-size: 14px;
     font-weight: 500;
@@ -79,13 +76,13 @@
 }
 
 .sidebar__menu-item:hover {
-    background-color: #f3f8f5;
-    color: #16a36a;
+    background-color: var(--bg-hover);
+    color: var(--accent);
 }
 
 .sidebar__menu-item.active {
-    background-color: #eaf6ef;
-    color: #16a36a;
+    background-color: var(--bg-active-soft);
+    color: var(--accent);
     font-weight: 600;
 }
 
@@ -97,18 +94,26 @@
     transition: filter 0.2s ease;
 }
 
+/* Робить неактивні іконки світлими в темній темі */
+[data-theme="dark"] .sidebar__menu-icon {
+    filter: brightness(0) invert(0.75);
+}
+
 /* Робить іконку зеленою, коли пункт активний або на нього навели курсор */
 .sidebar__menu-item.active .sidebar__menu-icon,
-.sidebar__menu-item:hover .sidebar__menu-icon {
+.sidebar__menu-item:hover .sidebar__menu-icon,
+[data-theme="dark"] .sidebar__menu-item.active .sidebar__menu-icon,
+[data-theme="dark"] .sidebar__menu-item:hover .sidebar__menu-icon {
     filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(545%) hue-rotate(113deg) brightness(93%) contrast(92%);
 }
 
 /* Нижня інформаційна картка */
 .sidebar__footer {
-    background-color: #eff7f3;
+    background-color: var(--bg-footer-card);
     border-radius: 14px;
     padding: 16px;
     margin-top: auto;
+    transition: background-color 0.2s ease;
 }
 
 .sidebar__footer-icon {
@@ -123,14 +128,17 @@
     margin: 0;
     font-size: 12px;
     line-height: 1.45;
-    color: #334155;
+    color: var(--text-secondary);
     font-weight: 500;
 }
-
 .sidebar__footer-line {
     width: 24px;
     height: 3px;
-    background-color: #16a36a;
+    background-color: var(--accent);
     border-radius: 2px;
     margin-top: 10px;
+}
+[data-theme="dark"] .sidebar {
+    background-color: var(--bg-card) !important;
+    border-right-color: var(--border-color) !important;
 }

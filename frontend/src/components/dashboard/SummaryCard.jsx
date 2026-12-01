@@ -1,6 +1,6 @@
 import React from 'react';
+import { useCurrency } from '../../context/CurrencyContext.jsx';
 import './SummaryCard.css';
-
 
 const SummaryCard = ({
   title,
@@ -11,6 +11,8 @@ const SummaryCard = ({
   variant = 'income',
   icon,
 }) => {
+  const { formatMoney } = useCurrency();
+
   return (
     <div className={`summary-card summary-card--${variant}`}>
       <div className={`summary-card__icon summary-card__icon--${variant}`}>
@@ -22,7 +24,7 @@ const SummaryCard = ({
 
         <div className="summary-card__row">
           <h3 className="summary-card__amount">
-            {amount.toLocaleString('uk-UA')} ₴
+            {formatMoney(amount)}
           </h3>
 
           {percentage !== undefined && (

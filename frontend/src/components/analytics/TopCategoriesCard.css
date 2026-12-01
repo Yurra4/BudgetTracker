@@ -1,0 +1,139 @@
+.top-categories-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.top-categories-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.top-categories-card__title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.top-categories-card__subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.top-categories-card__total {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #334155;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .top-categories-card__total {
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #e2e8f0;
+}
+
+.top-categories-card__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.top-cat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.top-cat-item__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-cat-item__name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.top-cat-item__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.top-cat-item__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-cat-item__share {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.top-cat-item__amount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.top-cat-item__bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .top-cat-item__bar-track {
+  background-color: rgba(148, 163, 184, 0.14);
+}
+
+.top-cat-item__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.top-cat-item__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.top-categories-card__empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 36px 0;
+}

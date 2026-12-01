@@ -1,0 +1,305 @@
+.category-budgets {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Верхні картки зведення */
+.budgets-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.budgets-stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.budgets-stat-card__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.budgets-stat-card__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.budgets-stat-card__value--safe {
+  color: #10b981;
+}
+
+.budgets-stat-card__value--danger {
+  color: #f43f5e;
+}
+
+.budgets-stat-card__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Форма додавання */
+.budget-add-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.budget-add-form__input {
+  flex: 1;
+  min-width: 180px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.budget-add-form__input:focus {
+  border-color: var(--accent);
+}
+
+.budget-add-form__input--amount {
+  flex: 0.45;
+  min-width: 140px;
+}
+
+.budget-add-form__btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.budget-add-form__btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Сітка карток категорій */
+.budgets-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.budget-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.budget-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.budget-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.budget-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.budget-card__badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.budget-card__badge--safe {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.budget-card__badge--warning {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.budget-card__badge--danger {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+[data-theme="dark"] .budget-card__badge--safe {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+[data-theme="dark"] .budget-card__badge--warning {
+  background-color: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .budget-card__badge--danger {
+  background-color: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+}
+
+.budget-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.budget-card__action-btn {
+  border: none;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.budget-card__action-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+}
+
+.budget-card__action-btn--save {
+  color: var(--accent);
+}
+
+.budget-card__action-btn--delete:hover {
+  color: #f43f5e;
+}
+
+.budget-card__amounts {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.budget-card__spent {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.budget-card__limit {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.budget-card__edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-card__edit-input {
+  width: 140px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.budget-card__edit-symbol {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Прогрес-бар */
+.budget-card__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .budget-card__track {
+  background-color: rgba(148, 163, 184, 0.14);
+}
+
+.budget-card__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.budget-card__fill--safe {
+  background-color: #10b981;
+}
+
+.budget-card__fill--warning {
+  background-color: #f59e0b;
+}
+
+.budget-card__fill--danger {
+  background-color: #f43f5e;
+}
+
+.budget-card__footer {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.budget-card__over {
+  color: #f43f5e;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .budgets-summary-grid,
+  .budgets-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

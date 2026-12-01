@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import transactions from '../../data/transactions';
+import { useCurrency } from '../../context/CurrencyContext.jsx';
 import './RecentTransactions.css';
 
 import productsIcon from '../../assets/icons/products_logo.svg';
@@ -29,29 +30,19 @@ const getCategoryModifier = (category) => {
 const CategoryIcon = ({ category }) => {
   switch (category) {
     case 'Продукти':
-      return (
-        <img src={productsIcon} alt="Продукти" />
-      );
+      return <img src={productsIcon} alt="Продукти" />;
     case 'Зарплата':
-      return (
-        <img src={salaryIcon} alt="Зарплата" />
-      );
+      return <img src={salaryIcon} alt="Зарплата" />;
     case 'Додатковий дохід':
-      return (
-        <img src={salaryIcon} alt="Додатковий дохід" />
-      );
+      return <img src={salaryIcon} alt="Додатковий дохід" />;
     case 'Транспорт':
-      return (
-        <img src={transportIcon} alt="Транспорт" />
-      );
+      return <img src={transportIcon} alt="Транспорт" />;
     case 'Розваги':
-      return (
-        <img src={funIcon} alt="Розваги" />
-      );
-    case 'Здоров\'я':
-      return (
-        <img src={healthIcon} alt="Здоров'я" />
-      );
+      return <img src={funIcon} alt="Розваги" />;
+    case "Здоров'я":
+      return <img src={healthIcon} alt="Здоров'я" />;
+    default:
+      return <img src={productsIcon} alt={category || 'Інше'} />;
   }
 };
 
@@ -66,6 +57,8 @@ const formatUkrainianDate = (dateString) => {
 };
 
 const RecentTransactions = () => {
+  const { formatMoney } = useCurrency();
+
   const sortedTransactions = useMemo(() => {
     return [...transactions]
       .sort((a, b) => new Date(b.date) - new Date(a.date))
@@ -103,8 +96,12 @@ const RecentTransactions = () => {
 
           <tbody>
             {sortedTransactions.map((item) => {
-              const isIncome = item.type === 'income';
+              const isIncome =
+                item.type === 'income' ||
+                item.type === 'Надходження' ||
+                (item.type === undefined && Number(item.amount) > 0);
               const catMod = getCategoryModifier(item.category);
+              const rawAmount = Math.abs(Number(item.amount ?? item.sum ?? 0));
 
               return (
                 <tr key={item.id}>
@@ -129,7 +126,7 @@ const RecentTransactions = () => {
 
                   <td>
                     <span className={`tx-amount ${isIncome ? 'tx-amount--income' : 'tx-amount--expense'}`}>
-                      {isIncome ? '+' : '-'} {Number(item.amount).toLocaleString('uk-UA')} ₴
+                      {isIncome ? '+' : '-'} {formatMoney(rawAmount)}
                     </span>
                   </td>
 

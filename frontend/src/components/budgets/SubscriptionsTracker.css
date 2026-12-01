@@ -1,0 +1,322 @@
+.subs-tracker {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Верхні картки зведення */
+.subs-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subs-stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.subs-stat-card__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.subs-stat-card__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.subs-stat-card__value--warning {
+  color: #f59e0b;
+}
+
+.subs-stat-card__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Форма додавання */
+.subs-add-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.subs-add-form__input {
+  flex: 1.5;
+  min-width: 180px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.subs-add-form__input:focus {
+  border-color: var(--accent);
+}
+
+.subs-add-form__input--select {
+  flex: 0.7;
+  min-width: 130px;
+  cursor: pointer;
+}
+
+.subs-add-form__input--select option {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+.subs-add-form__input--short {
+  flex: 0.65;
+  min-width: 130px;
+}
+
+.subs-add-form__input--day {
+  flex: 0.45;
+  min-width: 100px;
+}
+
+.subs-add-form__btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.subs-add-form__btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Список підписок */
+.subs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.sub-card--paused {
+  opacity: 0.62;
+}
+
+.sub-card__left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sub-card__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sub-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sub-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sub-card__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sub-card__category {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+[data-theme="dark"] .sub-card__category {
+  background-color: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.sub-card__badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sub-card__badge--soon {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+[data-theme="dark"] .sub-card__badge--soon {
+  background-color: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
+.sub-card__badge--paused {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+[data-theme="dark"] .sub-card__badge--paused {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.sub-card__schedule {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sub-card__right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.sub-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.sub-card__amount {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sub-card__period {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sub-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sub-card__toggle-btn {
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sub-card__toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sub-card__delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sub-card__delete-btn:hover {
+  background-color: var(--bg-hover);
+  color: #f43f5e;
+}
+
+.subs-empty {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .subs-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sub-card {
+    align-items: flex-start;
+  }
+
+  .sub-card__right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+  }
+}

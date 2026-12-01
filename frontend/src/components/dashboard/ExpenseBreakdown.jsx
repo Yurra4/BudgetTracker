@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 // Імпортуємо масив транзакцій напряму (без передачі через DashboardPage)
 import transactions from '../../data/transactions';
+import { useCurrency } from '../../context/CurrencyContext.jsx';
 import './ExpenseBreakdown.css';
 
-// Список місяців для випадаючого списку (0 = Січень ... 10 = Листопад)
+// Список місяців для випадаючого списку (0 = Січень ... 11 = Грудень)
 const MONTHS = [
   { value: 0, label: 'Січень' },
   { value: 1, label: 'Лютий' },
@@ -31,7 +32,9 @@ const CATEGORY_COLORS = {
 };
 
 const ExpenseBreakdown = () => {
-  // Визначаємо стартовий місяць із першої витрати в файлі transactions.js (для ваших даних це Листопад = 10)
+  const { formatMoney } = useCurrency();
+
+  // Визначаємо стартовий місяць із першої витрати в файлі transactions.js
   const initialMonth = useMemo(() => {
     const firstExpense = transactions.find((item) => item.type === 'expense');
     return firstExpense ? new Date(firstExpense.date).getMonth() : new Date().getMonth();
@@ -50,14 +53,13 @@ const ExpenseBreakdown = () => {
     });
 
     // 2. Рахуємо загальну суму витрат по кожній категорії
-    // Наприклад: { Продукти: 1200, Транспорт: 500, Розваги: 800 }
     const grouped = {};
     monthlyExpenses.forEach((item) => {
       const cat = item.category || 'Інше';
-      grouped[cat] = (grouped[cat] || 0) + Number(item.amount);
+      grouped[cat] = (grouped[cat] || 0) + Math.abs(Number(item.amount ?? item.sum ?? 0));
     });
 
-    // 3. Рахуємо загальну суму всіх витрат за місяць (1200 + 500 + 800 = 2500)
+    // 3. Рахуємо загальну суму всіх витрат за місяць
     const total = Object.values(grouped).reduce((sum, val) => sum + val, 0);
 
     // 4. Перетворюємо об'єкт у масив і сортуємо від найбільшої витрати до найменшої
@@ -72,21 +74,18 @@ const ExpenseBreakdown = () => {
     // 5. Налаштування SVG-кільця (радіус = 78, довжина всього кола = 2 * π * R)
     const radius = 78;
     const circumference = 2 * Math.PI * radius;
-    // Невеликий білий проміжок між секторами, якщо категорій більше однієї
     const gap = sortedCategories.length > 1 ? 3 : 0;
 
     // 6. Для кожної категорії вираховуємо довжину її кольорової дуги пропорційно до суми
     let currentOffset = 0;
     const calculatedSegments = sortedCategories.map((cat) => {
-      const share = total > 0 ? cat.amount / total : 0; // частка від 0 до 1
-      const fullArc = share * circumference; // повна довжина сектора
-      const visibleArc = Math.max(fullArc - gap, 0); // видима довжина з урахуванням проміжку
+      const share = total > 0 ? cat.amount / total : 0;
+      const fullArc = share * circumference;
+      const visibleArc = Math.max(fullArc - gap, 0);
 
       const segmentData = {
         ...cat,
-        // strokeDasharray задає довжину кольорової лінії та порожнього місця після неї
         dashArray: `${visibleArc} ${circumference - visibleArc}`,
-        // strokeDashoffset зміщує початок сектора туди, де закінчився попередній
         dashOffset: -currentOffset,
       };
 
@@ -145,7 +144,7 @@ const ExpenseBreakdown = () => {
             {/* Загальна сума витрат у центрі кільця */}
             <div className="expense-breakdown__center">
               <span className="expense-breakdown__total">
-                {totalExpenses.toLocaleString('uk-UA')} ₴
+                {formatMoney(totalExpenses)}
               </span>
               <span className="expense-breakdown__subtitle">Витрати</span>
             </div>
@@ -164,7 +163,7 @@ const ExpenseBreakdown = () => {
                 </span>
 
                 <span className="expense-breakdown__amount">
-                  {item.amount.toLocaleString('uk-UA')} ₴
+                  {formatMoney(item.amount)}
                 </span>
               </li>
             ))}

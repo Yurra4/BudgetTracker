@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -11,6 +11,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { useCurrency } from '../../context/CurrencyContext.jsx';
 import './IncomeExpenseChart.css';
 
 /* TEST DATA */
@@ -36,27 +37,44 @@ const getMonthKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
 function IncomeExpenseChart() {
-  const [period, setPeriod] = useState('6'); // '1', '3', '6' або '12'
+  const { currency, convertFromUAH, formatMoney, symbol } = useCurrency();
+  const [period, setPeriod] = useState('6');
+  const [isDark, setIsDark] = useState(
+    () => (localStorage.getItem('app_theme') || 'light') === 'dark'
+  );
 
-  const chartData = useMemo(() => {
-    // Знаходимо найновішу дату серед транзакцій (або поточну)
+  useEffect(() => {
+    const handleThemeChange = () => {
+      setIsDark(document.documentElement.getAttribute('data-theme') === 'dark');
+    };
+
+    window.addEventListener('themeChanged', handleThemeChange);
+    return () => window.removeEventListener('themeChanged', handleThemeChange);
+  }, []);
+
+  const buckets = useMemo(() => {
+    const safeTransactions = Array.isArray(transactions) ? transactions : [];
+
     let latestDate = new Date();
-    const validDates = transactions
+    const validDates = safeTransactions
       .map((tx) => new Date(tx.date))
-      .filter((d) => !isNaN(d));
+      .filter((d) => !isNaN(d.getTime()));
 
     if (validDates.length > 0) {
-      latestDate = new Date(Math.max(...validDates));
+      latestDate = new Date(Math.max(...validDates.map((d) => d.getTime())));
     }
 
-    const buckets = [];
+    const list = [];
     const bucketMap = {};
     const isDaily = period === '1';
 
     if (isDaily) {
-      // Режим за 1 місяць: групування по днях (останні 30 днів)
       for (let i = 29; i >= 0; i--) {
-        const d = new Date(latestDate.getFullYear(), latestDate.getMonth(), latestDate.getDate() - i);
+        const d = new Date(
+          latestDate.getFullYear(),
+          latestDate.getMonth(),
+          latestDate.getDate() - i
+        );
         const key = getDayKey(d);
         const bucket = {
           key,
@@ -64,11 +82,10 @@ function IncomeExpenseChart() {
           income: 0,
           expense: 0,
         };
-        buckets.push(bucket);
+        list.push(bucket);
         bucketMap[key] = bucket;
       }
     } else {
-      // Режим за 3, 6 або 12 місяців: групування по місяцях
       const monthsCount = Number(period);
       for (let i = monthsCount - 1; i >= 0; i--) {
         const d = new Date(latestDate.getFullYear(), latestDate.getMonth() - i, 1);
@@ -79,15 +96,14 @@ function IncomeExpenseChart() {
           income: 0,
           expense: 0,
         };
-        buckets.push(bucket);
+        list.push(bucket);
         bucketMap[key] = bucket;
       }
     }
 
-    // Розкладаємо транзакції по днях або місяцях
-    transactions.forEach((tx) => {
+    safeTransactions.forEach((tx) => {
       const date = new Date(tx.date);
-      if (isNaN(date)) return;
+      if (isNaN(date.getTime())) return;
 
       const key = isDaily ? getDayKey(date) : getMonthKey(date);
       if (!bucketMap[key]) return;
@@ -105,14 +121,18 @@ function IncomeExpenseChart() {
       }
     });
 
-    const pointRadius = isDaily ? 2 : 3.5;
+    return list;
+  }, [period]);
+
+  const chartData = useMemo(() => {
+    const pointRadius = period === '1' ? 2 : 3.5;
 
     return {
       labels: buckets.map((b) => b.label),
       datasets: [
         {
           label: 'Надходження',
-          data: buckets.map((b) => b.income),
+          data: buckets.map((b) => Number(convertFromUAH(b.income).toFixed(2))),
           borderColor: '#10b981',
           backgroundColor: (context) => {
             const { ctx, chartArea } = context.chart;
@@ -127,13 +147,13 @@ function IncomeExpenseChart() {
           pointRadius,
           pointHoverRadius: 6,
           pointBackgroundColor: '#10b981',
-          pointBorderColor: '#ffffff',
+          pointBorderColor: isDark ? '#1e293b' : '#ffffff',
           pointBorderWidth: 2,
           fill: true,
         },
         {
           label: 'Витрати',
-          data: buckets.map((b) => b.expense),
+          data: buckets.map((b) => Number(convertFromUAH(b.expense).toFixed(2))),
           borderColor: '#f43f5e',
           backgroundColor: (context) => {
             const { ctx, chartArea } = context.chart;
@@ -148,67 +168,80 @@ function IncomeExpenseChart() {
           pointRadius,
           pointHoverRadius: 6,
           pointBackgroundColor: '#f43f5e',
-          pointBorderColor: '#ffffff',
+          pointBorderColor: isDark ? '#1e293b' : '#ffffff',
           pointBorderWidth: 2,
           fill: true,
         },
       ],
     };
-  }, [period]);
+  }, [buckets, period, isDark, convertFromUAH]);
 
-  const options = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: {
-        display: false,
+  const options = useMemo(
+    () => ({
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false,
       },
-      tooltip: {
-        backgroundColor: '#1e293b',
-        titleColor: '#94a3b8',
-        bodyColor: '#ffffff',
-        padding: 12,
-        cornerRadius: 10,
-        usePointStyle: true,
-        callbacks: {
-          label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('uk-UA')} ₴`,
-        },
-      },
-    },
-    scales: {
-      x: {
-        grid: {
+      plugins: {
+        legend: {
           display: false,
         },
-        border: {
-          display: false,
-        },
-        ticks: {
-          color: '#94a3b8',
-          font: { size: 12 },
-          maxTicksLimit: period === '1' ? 10 : undefined,
-        },
-      },
-      y: {
-        beginAtZero: true,
-        border: {
-          display: false,
-        },
-        grid: {
-          color: '#f1f5f9',
-        },
-        ticks: {
-          color: '#94a3b8',
-          font: { size: 12 },
-          callback: (value) => value.toLocaleString('uk-UA'),
+        tooltip: {
+          backgroundColor: isDark ? '#0f172a' : '#1e293b',
+          borderColor: isDark ? '#334155' : 'transparent',
+          borderWidth: isDark ? 1 : 0,
+          titleColor: '#94a3b8',
+          bodyColor: '#ffffff',
+          padding: 12,
+          cornerRadius: 10,
+          usePointStyle: true,
+          callbacks: {
+            label: (ctx) => {
+              const bucket = buckets[ctx.dataIndex];
+              if (!bucket) return '';
+              const rawAmount = ctx.datasetIndex === 0 ? bucket.income : bucket.expense;
+              return ` ${ctx.dataset.label}: ${formatMoney(rawAmount)}`;
+            },
+          },
         },
       },
-    },
-  };
+      scales: {
+        x: {
+          grid: {
+            display: false,
+          },
+          border: {
+            display: false,
+          },
+          ticks: {
+            color: '#94a3b8',
+            font: { size: 12 },
+            maxTicksLimit: period === '1' ? 10 : undefined,
+          },
+        },
+        y: {
+          beginAtZero: true,
+          border: {
+            display: false,
+          },
+          grid: {
+            color: isDark ? 'rgba(148, 163, 184, 0.12)' : '#f1f5f9',
+          },
+          ticks: {
+            color: '#94a3b8',
+            font: { size: 12 },
+            callback: (value) =>
+              currency === 'USD'
+                ? `${symbol}${value.toLocaleString('uk-UA')}`
+                : `${value.toLocaleString('uk-UA')} ${symbol}`,
+          },
+        },
+      },
+    }),
+    [buckets, period, isDark, currency, symbol, formatMoney]
+  );
 
   return (
     <div className="IncomeExpenseChart">
@@ -240,7 +273,11 @@ function IncomeExpenseChart() {
       </div>
 
       <div className="chart-canvas-wrapper">
-        <Line data={chartData} options={options} />
+        <Line
+          key={`${currency}-${isDark ? 'dark' : 'light'}`}
+          data={chartData}
+          options={options}
+        />
       </div>
     </div>
   );

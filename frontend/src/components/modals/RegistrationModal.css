@@ -7,24 +7,28 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: rgba(0, 0, 0, 0.45);
     z-index: 1000;
 }
 
-.registration-modal{
+[data-theme="dark"] .registration-overlay {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.registration-modal {
     height: 596px;
     width: 440px;
     padding: 30px;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
-    box-shadow: 0 8px 30px rgb(0, 0, 0, 0.15);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/*Header модального вікна реєстрації*/
-
-/*всі три елемента (logo, name) (exit-btn)*/
-.registration-header{
+/* Header модального вікна реєстрації */
+.registration-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -47,6 +51,7 @@
     display: flex;
     align-items: center;
     font-size: 19px;
+    color: var(--text-main);
 }
 
 .exit-btn {
@@ -54,16 +59,27 @@
     height: 32px;
     display: flex;
     align-items: center;
+    justify-content: center;
     padding: 0;
     border: none;
+    border-radius: 8px;
     outline: none;
     box-shadow: none;
     background: transparent;
-
+    color: var(--text-muted);
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
-/*Після header - текст*/
+.exit-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+[data-theme="dark"] .exit-btn img {
+    filter: brightness(0) invert(0.85);
+}
+
+/* Після header - текст */
 .registration-main-text {
     width: 376px;
     height: 30px;
@@ -71,12 +87,12 @@
     justify-content: flex-start;
     font-size: 24px;
     margin-top: 24px;
-    color: #101D3B;
+    color: var(--text-main);
 }
 
 .registration-second-text {
     font-size: 14px;
-    color: #7184A6;
+    color: var(--text-muted);
     display: flex;
     justify-content: flex-start;
     margin-top: 8px;
@@ -95,20 +111,33 @@
     display: flex;
     justify-content: flex-start;
     font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 4px;
 }
 
 .registration-input {
     display: flex;
     width: 100%;
     height: 44px;
-    background-color: #F7F9FD;
-    border: 1px solid #E2E9F4;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-input);
     outline: none;
     box-shadow: none;
     border-radius: 8px;
     margin-bottom: 12px;
-    color: #101D3B;
+    color: var(--text-main);
     padding-left: 12px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.registration-input::placeholder {
+    color: var(--text-muted);
+}
+
+.registration-input:focus {
+    border-color: var(--accent);
+    background-color: var(--bg-card);
 }
 
 .registration-form-footer {
@@ -116,23 +145,26 @@
     justify-content: flex-start;
     margin-top: auto;
     font-size: 12px;
-    color: #7184A6
+    color: var(--text-muted);
 }
 
 .registration-submit-btn {
     margin-top: 12px;
-    background-color: #08A372;
+    background-color: var(--accent);
+    color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     height: 46px;
     font-size: 16px;
+    font-weight: 600;
     border-radius: 10px;
     border: none;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .registration-submit-btn:hover {
-    background-color: #55be9d;
+    background-color: var(--accent-hover);
 }

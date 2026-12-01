@@ -1,13 +1,12 @@
-
 .Dashboard-page {
     width: 100%;
     min-width: 0;
-    
 }
 
 .dashboard-top {
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 24px;
     width: 100%;
     margin-top: 24px;
@@ -24,7 +23,12 @@
 .dashboard-middle {
     margin-top: 20px;
     display: flex;
+    align-items: stretch;
     width: 100%;
-    height: 328px;
+    min-height: 328px;
     gap: 20px;
+}
+.Dashboard-page h1 {
+    color: var(--text-main);
+    text-align: left;
 }

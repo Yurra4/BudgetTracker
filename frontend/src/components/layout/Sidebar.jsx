@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 // Імпортуємо всі UI елементи з бічної панелі SideBar
 import MoneyMapLogo from '../../assets/icons/MoneyMapLogo.svg';
 import HomeLogo from '../../assets/icons/home.svg';
@@ -12,10 +10,7 @@ import SproutLogo from '../../assets/icons/sprout.svg';
 // Імпортування CSS до цього файлу
 import "./Sidebar.css";
 
-function Sidebar() {
-    // Для зміни актуальної сторінки
-    const [activeItem, setActiveItem] = useState("dashboard");
-
+function Sidebar({ activeItem, onSelectItem }) {
     // Масив об'єктів (елементів) Sidebar
     const menuItem = [
         {
@@ -66,7 +61,7 @@ function Sidebar() {
                         <button 
                             key={item.id} 
                             className={`sidebar__menu-item ${activeItem === item.id ? 'active' : ''}`}
-                            onClick={() => setActiveItem(item.id)}
+                            onClick={() => onSelectItem(item.id)}
                         >
                             <img src={item.icon} alt="" className="sidebar__menu-icon" />
                             <span>{item.title}</span>

@@ -1,0 +1,124 @@
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.kpi-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-card__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-card__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card__value--text {
+  font-size: 21px;
+}
+
+.kpi-card__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Бейджі (світла тема) */
+.kpi-card__badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.kpi-card__badge--positive {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.kpi-card__badge--negative {
+  background-color: #ffe4e6;
+  color: #be123c;
+}
+
+.kpi-card__badge--info {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.kpi-card__badge--warning {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.kpi-card__badge--neutral {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+/* Бейджі (темна тема) */
+[data-theme="dark"] .kpi-card__badge--positive {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+[data-theme="dark"] .kpi-card__badge--negative {
+  background-color: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+}
+
+[data-theme="dark"] .kpi-card__badge--info {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .kpi-card__badge--warning {
+  background-color: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+}
+
+[data-theme="dark"] .kpi-card__badge--neutral {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+@media (max-width: 1100px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

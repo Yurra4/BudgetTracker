@@ -3,13 +3,14 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: 16px;
   padding: 24px;
-  border: 1px solid #eef2f0;
+  border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   gap: 20px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .chart-header {
@@ -24,7 +25,7 @@
   margin: 0 0 12px 0;
   font-size: 16px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text-main);
 }
 
 .chart-legend {
@@ -38,7 +39,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #475569;
+  color: var(--text-secondary);
   font-weight: 500;
 }
 
@@ -59,18 +60,24 @@
 .chart-select {
   padding: 6px 12px;
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  color: #475569;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-secondary);
   font-size: 12px;
   font-family: inherit;
   cursor: pointer;
   outline: none;
   flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chart-select option {
+  background-color: var(--bg-card);
+  color: var(--text-main);
 }
 
 .chart-select:hover {
-  border-color: #cbd5e1;
+  border-color: var(--accent);
 }
 
 .chart-canvas-wrapper {

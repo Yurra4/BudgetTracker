@@ -1,4 +1,41 @@
 :root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #f6f8fb;
+  --bg-hover: #f1f5f9;
+  --bg-active-soft: #eaf6ef;
+  --bg-footer-card: #eff7f3;
+  --border-color: #eef2f0;
+  --border-input: #e2e8f0;
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #08A372;
+  --accent-hover: #068960;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --bg-hover: #334155;
+  --bg-active-soft: rgba(16, 185, 129, 0.16);
+  --bg-footer-card: #162436;
+  --border-color: #334155;
+  --border-input: #475569;
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #10b981;
+  --accent-hover: #059669;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+:root {
   --bg-main: #F8FAFC;
   --bg-card: #FFFFFF;
   --text-primary: #111827;
@@ -38,4 +75,26 @@ button,
 input,
 select {
   font-family: inherit;
+}:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #f6f8fb;
+  --border-color: #eef2f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #08A372;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-card: #1e293b;
+  --bg-input: #0f172a;
+  --border-color: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #10b981;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* ...усі твої інші змінні залишаються без змін... */
 }

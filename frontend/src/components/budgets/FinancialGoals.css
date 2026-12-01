@@ -1,0 +1,331 @@
+.financial-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Верхні картки зведення */
+.goals-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goals-stat-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.goals-stat-card__label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.goals-stat-card__value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.goals-stat-card__value--accent {
+  color: #10b981;
+}
+
+.goals-stat-card__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Форма створення цілі */
+.goal-add-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.goal-add-form__input {
+  flex: 1.4;
+  min-width: 190px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.goal-add-form__input:focus {
+  border-color: var(--accent);
+}
+
+.goal-add-form__input--short {
+  flex: 0.6;
+  min-width: 130px;
+}
+
+.goal-add-form__btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.goal-add-form__btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Сітка карток цілей */
+.goals-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goal-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.goal-card--completed {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.goal-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.goal-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.goal-card__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.goal-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.goal-card__badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .goal-card__badge {
+  background-color: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.goal-card__badge--done {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+[data-theme="dark"] .goal-card__badge--done {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.goal-card__delete-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.goal-card__delete-btn:hover {
+  background-color: var(--bg-hover);
+  color: #f43f5e;
+}
+
+.goal-card__amounts {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.goal-card__saved {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.goal-card__target {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.goal-card__track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .goal-card__track {
+  background-color: rgba(148, 163, 184, 0.14);
+}
+
+.goal-card__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.goal-card__meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.goal-card__done-text {
+  color: #10b981;
+  font-weight: 600;
+}
+
+/* Блок швидкого поповнення */
+.goal-card__topup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.goal-card__quick-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.goal-card__quick-btn {
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.goal-card__quick-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.goal-card__custom-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.goal-card__custom-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-input);
+  background-color: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.goal-card__custom-input:focus {
+  border-color: var(--accent);
+}
+
+.goal-card__custom-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.goal-card__custom-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.goals-empty {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .goals-summary-grid,
+  .goals-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
