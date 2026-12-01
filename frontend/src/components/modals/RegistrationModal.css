@@ -12,7 +12,7 @@
 }
 
 .registration-modal{
-    height: 596px;
+    height: 530px;
     width: 440px;
     padding: 30px;
     background-color: #ffffff;
@@ -109,6 +109,7 @@
     margin-bottom: 12px;
     color: #101D3B;
     padding-left: 12px;
+    margin-top: 5px;
 }
 
 .registration-form-footer {
@@ -131,6 +132,7 @@
     border-radius: 10px;
     border: none;
     cursor: pointer;
+    color: #fff;
 }
 
 .registration-submit-btn:hover {

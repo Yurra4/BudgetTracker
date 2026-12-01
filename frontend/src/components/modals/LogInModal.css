@@ -1,0 +1,134 @@
+.logIn-overlay {
+    position: fixed;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.logIn-modal{
+    height: 410px;
+    width: 440px;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgb(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+/**/
+/*Header модального вікна реєстрації*/
+
+/*всі три елемента (logo, name) (exit-btn)*/
+.LogIn-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    height: 32px;
+}
+
+.moneyMap-logo {
+    display: flex;
+    gap: 10px;
+}
+
+.moneyMap-logo-img {
+    display: flex;
+    align-items: center;
+}
+
+.MoneyMap-name {
+    display: flex;
+    align-items: center;
+    font-size: 19px;
+}
+
+.exit-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/*Після header - текст*/
+.LogIn-main-text {
+    width: 376px;
+    height: 30px;
+    display: flex;
+    justify-content: flex-start;
+    font-size: 24px;
+    margin-top: 24px;
+    color: #101D3B;
+}
+
+.LogIn-second-text {
+    font-size: 14px;
+    color: #7184A6;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 8px;
+}
+
+/* форми для запорвнення */
+.logIn-labels {
+    margin-top: 20px;
+    width: 376px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.logIn-label {
+    display: flex;
+    justify-content: flex-start;
+    font-size: 13px;
+}
+
+.logIn-input {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    background-color: #F7F9FD;
+    border: 1px solid #E2E9F4;
+    outline: none;
+    box-shadow: none;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    color: #101D3B;
+    padding-left: 12px;
+    margin-top: 5px;
+}
+
+/* кпопка увійти */
+.LogIn-submit-btn {
+    background-color: #08A372;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+}
+
+.LogIn-submit-btn:hover {
+    background-color: #55be9d;
+}

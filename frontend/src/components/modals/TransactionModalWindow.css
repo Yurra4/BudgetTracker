@@ -39,7 +39,7 @@
 .modal-header h2 {
     margin: 0;
     font-size: 18px;
-}
+}   
 
 .modal-close {
     display: flex;
@@ -52,15 +52,304 @@
     cursor: pointer;
 }
 
+
+/*Категорії*/
 .modal-close-img {
     width: 20px;
     height: 20px;
 }
 
-.modal-categories {
-    display: flex;
-    background-color: red;
-    height: 170px;
-    width: 100%;
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
     margin-top: 25px;
+}
+
+.category-item{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    background-color: #F7F9FC;
+    min-width: 0;
+
+    border-radius: 7px;
+    border: 1px solid #E5E7EB;
+
+    cursor: pointer;
+    padding-left: 5px;
+}
+
+.category-item img{
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0
+}
+
+.category-item span{
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: left;
+    overflow-wrap: break-word
+}
+
+/* Коли наводимо курсор */
+.category-item:hover {
+    background-color: #E9EEF8;
+    border-color: #B8C5E0;
+}
+
+/* Коли категорія вибрана */
+.category-item.selected {
+    background-color: #DCE6FF;
+    border-color: #7895E8;
+}
+
+/* Вписати категорію самостійно */
+.custom-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    height: 40px;
+    margin-top: 10px;
+    padding: 0 8px;
+
+    box-sizing: border-box;
+    border: 1px solid #7583A3;
+    border-radius: 7px;
+    background-color: #F7F9FC;
+}
+
+.custom-category img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.custom-category-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 11px;
+}
+
+/* Вибір: дохід чи витрата */
+.transaction-type {
+    display: flex;
+    margin-top: 10px;
+    height: 30px;
+    justify-content: center;
+    gap: 10px;
+}
+
+.transaction-type button {
+    width: 90px;
+    height: 100%;
+    border-radius: 7px;
+    border: none;
+    background-color: #E8E8E8;
+    color: #555;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Наведення */
+.transaction-type button:hover {
+    background-color: #7bddb1;
+    color: #fff;
+}
+
+/* Вибрана кнопка */
+.transaction-type button.selected {
+    background-color: #4AA47C;
+    color: #fff;
+}
+
+/*Введіть суму*/
+.amount-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.amount-field span {
+    font-size: 12px;
+    color: #4A5C80;
+}
+
+.amount{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    height: 40px;
+    margin-top: 5px;
+    padding: 0 8px;
+
+    box-sizing: border-box;
+    border: 1px solid #7583A3;
+    border-radius: 7px;
+    background-color: #F7F9FC;
+}
+
+.amount img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.input-amount{
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 11px;
+}
+
+/*Оберіть дату*/
+.date-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.date-field span {
+    font-size: 12px;
+    color: #4A5C80;
+}
+
+.date{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    height: 40px;
+    margin-top: 5px;
+    padding: 0 8px;
+
+    box-sizing: border-box;
+    border: 1px solid #7583A3;
+    border-radius: 7px;
+    background-color: #F7F9FC;
+}
+
+.date img {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.input-date{
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 11px;
+}
+
+.chose-date{
+
+}
+
+/* Випадаючий список з датами */
+.date-dropdown{
+    display: flex;
+    width: 100%;
+    height: 144px;
+    margin-top: 3px;
+
+    box-sizing: border-box;
+    border: 1px solid #7583A3;
+    border-radius: 7px;
+    background-color: #F7F9FC;
+    
+}
+
+
+/* Сам список(дати - кнопки) */
+.date-dropdown-button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    justify-content: flex-start;
+
+    padding: 8px 12px;
+    gap: 4px;
+
+    border: none;           
+    outline: none;
+    background: transparent; 
+    box-shadow: none;
+
+    
+}
+
+.date-dropdown-button button {
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    border: none;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+
+    justify-content: flex-start;
+    border-radius: 4px;
+}
+
+.date-dropdown-button button:hover {
+    background-color: #84e0b7;
+}
+
+/* Нижня частина модального вікна */
+.modal-footer{
+    display: flex;
+    justify-content: end;
+    
+    margin-top: auto;
+    width: 100%;
+}
+
+.submit-btn {
+    width: 129px;
+    height: 30px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    background-color: #4AA47C;
+    color: #fff;
+}
+
+.submit-btn:hover {
+    background-color: #7bddb1;
 }

@@ -89,6 +89,7 @@ header {
 
     cursor: pointer;
     transition: background-color 0.2s ease;
+    color: #fff;
 }
 
 .dropdown-item:hover {

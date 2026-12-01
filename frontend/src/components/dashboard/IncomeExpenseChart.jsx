@@ -1,4 +1,6 @@
+
 import { useState, useMemo } from 'react';
+
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -10,11 +12,9 @@ import {
   Filler,
   Legend,
 } from 'chart.js';
+
 import { Line } from 'react-chartjs-2';
 import './IncomeExpenseChart.css';
-
-/* TEST DATA */
-import transactions from '../../data/transactions';
 
 ChartJS.register(
   CategoryScale,
@@ -27,80 +27,104 @@ ChartJS.register(
   Legend
 );
 
-const MONTHS_UA = ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'];
+const MONTHS_UA = [
+  'Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер',
+  'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'
+];
 
+// Форматуємо дату: YYYY-MM-DD
 const getDayKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+// Форматуємо дату: YYYY-MM
 const getMonthKey = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-function IncomeExpenseChart() {
-  const [period, setPeriod] = useState('6'); // '1', '3', '6' або '12'
+function IncomeExpenseChart({ transactions = [] }) {
+
+  const [period, setPeriod] = useState('6');
 
   const chartData = useMemo(() => {
-    // Знаходимо найновішу дату серед транзакцій (або поточну)
-    let latestDate = new Date();
-    const validDates = transactions
-      .map((tx) => new Date(tx.date))
-      .filter((d) => !isNaN(d));
 
-    if (validDates.length > 0) {
-      latestDate = new Date(Math.max(...validDates));
-    }
+    // Поточна дата
+    const latestDate = new Date();
 
     const buckets = [];
     const bucketMap = {};
+
+    // Визначаємо, чи показувати дані по днях
     const isDaily = period === '1';
 
     if (isDaily) {
-      // Режим за 1 місяць: групування по днях (останні 30 днів)
+
+      // Останні 30 днів
       for (let i = 29; i >= 0; i--) {
-        const d = new Date(latestDate.getFullYear(), latestDate.getMonth(), latestDate.getDate() - i);
+
+        const d = new Date(
+          latestDate.getFullYear(),
+          latestDate.getMonth(),
+          latestDate.getDate() - i
+        );
+
         const key = getDayKey(d);
+
         const bucket = {
           key,
           label: `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`,
           income: 0,
           expense: 0,
         };
+
         buckets.push(bucket);
         bucketMap[key] = bucket;
       }
+
     } else {
-      // Режим за 3, 6 або 12 місяців: групування по місяцях
+
+      // Останні 3, 6 або 12 місяців
       const monthsCount = Number(period);
+
       for (let i = monthsCount - 1; i >= 0; i--) {
-        const d = new Date(latestDate.getFullYear(), latestDate.getMonth() - i, 1);
+
+        const d = new Date(
+          latestDate.getFullYear(),
+          latestDate.getMonth() - i,
+          1
+        );
+
         const key = getMonthKey(d);
+
         const bucket = {
           key,
           label: MONTHS_UA[d.getMonth()],
           income: 0,
           expense: 0,
         };
+
         buckets.push(bucket);
         bucketMap[key] = bucket;
       }
     }
 
-    // Розкладаємо транзакції по днях або місяцях
+    // Розподіляємо отримані транзакції по датах
     transactions.forEach((tx) => {
+
       const date = new Date(tx.date);
+
       if (isNaN(date)) return;
 
-      const key = isDaily ? getDayKey(date) : getMonthKey(date);
+      const key = isDaily
+        ? getDayKey(date)
+        : getMonthKey(date);
+
+      // Перевіряємо, чи дата входить у вибраний період
       if (!bucketMap[key]) return;
 
       const amount = Math.abs(Number(tx.amount ?? tx.sum ?? 0));
-      const isIncome =
-        tx.type === 'income' ||
-        tx.type === 'Надходження' ||
-        (tx.type === undefined && Number(tx.amount) > 0);
 
-      if (isIncome) {
+      if (tx.type === 'income') {
         bucketMap[key].income += amount;
-      } else {
+      } else if (tx.type === 'expense') {
         bucketMap[key].expense += amount;
       }
     });
@@ -109,19 +133,28 @@ function IncomeExpenseChart() {
 
     return {
       labels: buckets.map((b) => b.label),
+
       datasets: [
         {
           label: 'Надходження',
           data: buckets.map((b) => b.income),
           borderColor: '#10b981',
+
           backgroundColor: (context) => {
             const { ctx, chartArea } = context.chart;
+
             if (!chartArea) return 'rgba(16, 185, 129, 0.08)';
-            const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+
+            const gradient = ctx.createLinearGradient(
+              0, chartArea.top, 0, chartArea.bottom
+            );
+
             gradient.addColorStop(0, 'rgba(16, 185, 129, 0.14)');
             gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
             return gradient;
           },
+
           borderWidth: 2,
           tension: 0.4,
           pointRadius,
@@ -131,18 +164,27 @@ function IncomeExpenseChart() {
           pointBorderWidth: 2,
           fill: true,
         },
+
         {
           label: 'Витрати',
           data: buckets.map((b) => b.expense),
           borderColor: '#f43f5e',
+
           backgroundColor: (context) => {
             const { ctx, chartArea } = context.chart;
+
             if (!chartArea) return 'rgba(244, 63, 94, 0.08)';
-            const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
+
+            const gradient = ctx.createLinearGradient(
+              0, chartArea.top, 0, chartArea.bottom
+            );
+
             gradient.addColorStop(0, 'rgba(244, 63, 94, 0.14)');
             gradient.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
+
             return gradient;
           },
+
           borderWidth: 2,
           tension: 0.4,
           pointRadius,
@@ -154,19 +196,24 @@ function IncomeExpenseChart() {
         },
       ],
     };
-  }, [period]);
+
+  // Оновлюємо графік при зміні періоду або транзакцій
+  }, [period, transactions]);
 
   const options = {
     responsive: true,
     maintainAspectRatio: false,
+
     interaction: {
       mode: 'index',
       intersect: false,
     },
+
     plugins: {
       legend: {
         display: false,
       },
+
       tooltip: {
         backgroundColor: '#1e293b',
         titleColor: '#94a3b8',
@@ -174,11 +221,14 @@ function IncomeExpenseChart() {
         padding: 12,
         cornerRadius: 10,
         usePointStyle: true,
+
         callbacks: {
-          label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('uk-UA')} ₴`,
+          label: (ctx) =>
+            ` ${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString('uk-UA')} ₴`,
         },
       },
     },
+
     scales: {
       x: {
         grid: {
@@ -193,6 +243,7 @@ function IncomeExpenseChart() {
           maxTicksLimit: period === '1' ? 10 : undefined,
         },
       },
+
       y: {
         beginAtZero: true,
         border: {
@@ -212,19 +263,29 @@ function IncomeExpenseChart() {
 
   return (
     <div className="IncomeExpenseChart">
+
       <div className="chart-header">
+
         <div className="chart-header-left">
-          <h2 className="chart-title">Динаміка доходів і витрат</h2>
+
+          <h2 className="chart-title">
+            Динаміка доходів і витрат
+          </h2>
+
           <div className="chart-legend">
+
             <span className="legend-item">
               <span className="legend-dot income"></span>
               Надходження
             </span>
+
             <span className="legend-item">
               <span className="legend-dot expense"></span>
               Витрати
             </span>
+
           </div>
+
         </div>
 
         <select
@@ -237,11 +298,13 @@ function IncomeExpenseChart() {
           <option value="6">Останні 6 місяців</option>
           <option value="12">Останній рік</option>
         </select>
+
       </div>
 
       <div className="chart-canvas-wrapper">
         <Line data={chartData} options={options} />
       </div>
+
     </div>
   );
 }
