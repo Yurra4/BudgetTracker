@@ -130,3 +130,33 @@ body {
 .balance-card span {
   color: #dbeafe;
 }
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f5f9;
+  --border-color: #eef2f0;
+  --border-input: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --accent: #10b981;
+  --accent-hover: #059669;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-input: #1e293b;
+  --bg-hover: rgba(148, 163, 184, 0.12);
+  --border-color: rgba(148, 163, 184, 0.14);
+  --border-input: rgba(148, 163, 184, 0.24);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

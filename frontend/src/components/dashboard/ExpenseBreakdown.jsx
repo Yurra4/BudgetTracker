@@ -1,4 +1,4 @@
-
+import { useCurrency } from '../../context/CurrencyContext.jsx';
 import React, { useMemo, useState } from 'react';
 import './ExpenseBreakdown.css';
 
@@ -35,7 +35,7 @@ const ExpenseBreakdown = ({ transactions = [] }) => {
   const [selectedMonth, setSelectedMonth] = useState(
     new Date().getMonth()
   );
-
+ const { formatMoney } = useCurrency();
   // Отримуємо поточний рік
   const currentYear = new Date().getFullYear();
 
