@@ -11,12 +11,8 @@
     z-index: 1000;
 }
 
-[data-theme="dark"] .registration-overlay {
-    background-color: rgba(0, 0, 0, 0.7);
-}
-
-.registration-modal {
-    height: 596px;
+.registration-modal{
+    height: 530px;
     width: 440px;
     padding: 30px;
     background-color: var(--bg-card);
@@ -127,17 +123,7 @@
     margin-bottom: 12px;
     color: var(--text-main);
     padding-left: 12px;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.registration-input::placeholder {
-    color: var(--text-muted);
-}
-
-.registration-input:focus {
-    border-color: var(--accent);
-    background-color: var(--bg-card);
+    margin-top: 5px;
 }
 
 .registration-form-footer {
@@ -162,7 +148,7 @@
     border-radius: 10px;
     border: none;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    color: #fff;
 }
 
 .registration-submit-btn:hover {

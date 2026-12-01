@@ -1,10 +1,8 @@
+
 import React, { useMemo, useState } from 'react';
-// Імпортуємо масив транзакцій напряму (без передачі через DashboardPage)
-import transactions from '../../data/transactions';
-import { useCurrency } from '../../context/CurrencyContext.jsx';
 import './ExpenseBreakdown.css';
 
-// Список місяців для випадаючого списку (0 = Січень ... 11 = Грудень)
+// Список місяців для випадаючого списку
 const MONTHS = [
   { value: 0, label: 'Січень' },
   { value: 1, label: 'Лютий' },
@@ -22,47 +20,60 @@ const MONTHS = [
 
 // Кольори для кожної категорії витрат
 const CATEGORY_COLORS = {
-  Продукти: '#2563EB', // синій
-  Транспорт: '#F59E0B', // помаранчевий
-  Житло: '#F43F5E', // рожево-червоний
-  Розваги: '#8B5CF6', // фіолетовий
-  "Здоров'я": '#14B8A6', // бірюзовий
-  'Здоровʼя': '#14B8A6', // бірюзовий (український апостроф)
-  Інше: '#94A3B8', // сіро-блакитний
+  Продукти: '#2563EB',
+  Транспорт: '#F59E0B',
+  Житло: '#F43F5E',
+  Розваги: '#8B5CF6',
+  "Здоров'я": '#14B8A6',
+  'Здоровʼя': '#14B8A6',
+  Інше: '#94A3B8',
 };
 
-const ExpenseBreakdown = () => {
-  const { formatMoney } = useCurrency();
+const ExpenseBreakdown = ({ transactions = [] }) => {
 
-  // Визначаємо стартовий місяць із першої витрати в файлі transactions.js
-  const initialMonth = useMemo(() => {
-    const firstExpense = transactions.find((item) => item.type === 'expense');
-    return firstExpense ? new Date(firstExpense.date).getMonth() : new Date().getMonth();
-  }, []);
+  // Вибраний місяць за замовчуванням — поточний
+  const [selectedMonth, setSelectedMonth] = useState(
+    new Date().getMonth()
+  );
 
-  // Стан вибраного місяця у селекті
-  const [selectedMonth, setSelectedMonth] = useState(initialMonth);
+  // Отримуємо поточний рік
+  const currentYear = new Date().getFullYear();
 
-  // Головний розрахунок: фільтруємо витрати, групуємо за категоріями та рахуємо дуги для круга
+  // Розраховуємо витрати за вибраний місяць
   const { segments, totalExpenses } = useMemo(() => {
-    // 1. Залишаємо тільки витрати (type === 'expense') за вибраний місяць
+
+    // Залишаємо тільки витрати за вибраний місяць і поточний рік
     const monthlyExpenses = transactions.filter((item) => {
+
       if (item.type !== 'expense') return false;
-      const itemMonth = new Date(item.date).getMonth();
-      return itemMonth === selectedMonth;
+
+      const date = new Date(item.date);
+
+      return (
+        !isNaN(date) &&
+        date.getMonth() === selectedMonth &&
+        date.getFullYear() === currentYear
+      );
     });
 
-    // 2. Рахуємо загальну суму витрат по кожній категорії
+    // Групуємо витрати за категоріями
     const grouped = {};
+
     monthlyExpenses.forEach((item) => {
-      const cat = item.category || 'Інше';
-      grouped[cat] = (grouped[cat] || 0) + Math.abs(Number(item.amount ?? item.sum ?? 0));
+
+      const category = item.category || 'Інше';
+
+      grouped[category] =
+        (grouped[category] || 0) + Number(item.amount);
     });
 
-    // 3. Рахуємо загальну суму всіх витрат за місяць
-    const total = Object.values(grouped).reduce((sum, val) => sum + val, 0);
+    // Рахуємо загальну суму витрат
+    const total = Object.values(grouped).reduce(
+      (sum, value) => sum + value,
+      0
+    );
 
-    // 4. Перетворюємо об'єкт у масив і сортуємо від найбільшої витрати до найменшої
+    // Сортуємо категорії від найбільшої витрати до найменшої
     const sortedCategories = Object.entries(grouped)
       .map(([name, amount]) => ({
         name,
@@ -71,25 +82,35 @@ const ExpenseBreakdown = () => {
       }))
       .sort((a, b) => b.amount - a.amount);
 
-    // 5. Налаштування SVG-кільця (радіус = 78, довжина всього кола = 2 * π * R)
+    // Налаштування SVG-кільця
     const radius = 78;
     const circumference = 2 * Math.PI * radius;
+
+    // Проміжок між секторами
     const gap = sortedCategories.length > 1 ? 3 : 0;
 
-    // 6. Для кожної категорії вираховуємо довжину її кольорової дуги пропорційно до суми
     let currentOffset = 0;
+
+    // Розраховуємо кольорові сектори діаграми
     const calculatedSegments = sortedCategories.map((cat) => {
+
+      // Частка категорії від загальних витрат
       const share = total > 0 ? cat.amount / total : 0;
+
       const fullArc = share * circumference;
+
       const visibleArc = Math.max(fullArc - gap, 0);
 
       const segmentData = {
         ...cat,
+
         dashArray: `${visibleArc} ${circumference - visibleArc}`,
+
         dashOffset: -currentOffset,
       };
 
       currentOffset += fullArc;
+
       return segmentData;
     });
 
@@ -97,13 +118,19 @@ const ExpenseBreakdown = () => {
       segments: calculatedSegments,
       totalExpenses: total,
     };
-  }, [selectedMonth]);
+
+  // Перераховуємо діаграму при зміні місяця або транзакцій
+  }, [transactions, selectedMonth, currentYear]);
 
   return (
     <section className="expense-breakdown">
-      {/* Верхня панель: заголовок зліва, вибір місяця справа */}
+
+      {/* Заголовок і вибір місяця */}
       <div className="expense-breakdown__header">
-        <h2 className="expense-breakdown__title">Структура витрат</h2>
+
+        <h2 className="expense-breakdown__title">
+          Структура витрат
+        </h2>
 
         <select
           className="expense-breakdown__select"
@@ -116,16 +143,28 @@ const ExpenseBreakdown = () => {
             </option>
           ))}
         </select>
+
       </div>
 
-      {/* Якщо за вибраний місяць витрат немає — показуємо повідомлення */}
+      {/* Якщо витрат немає — показуємо повідомлення */}
       {totalExpenses === 0 ? (
-        <p className="expense-breakdown__empty">За обраний місяць витрат немає</p>
+
+        <p className="expense-breakdown__empty">
+          За обраний місяць витрат немає
+        </p>
+
       ) : (
+
         <div className="expense-breakdown__content">
-          {/* Ліва частина: кругова діаграма (Donut Chart) */}
+
+          {/* Кругова діаграма */}
           <div className="expense-breakdown__chart">
-            <svg className="expense-breakdown__svg" viewBox="0 0 200 200">
+
+            <svg
+              className="expense-breakdown__svg"
+              viewBox="0 0 200 200"
+            >
+
               {segments.map((seg) => (
                 <circle
                   key={seg.name}
@@ -139,37 +178,57 @@ const ExpenseBreakdown = () => {
                   strokeDashoffset={seg.dashOffset}
                 />
               ))}
+
             </svg>
 
-            {/* Загальна сума витрат у центрі кільця */}
+            {/* Загальна сума витрат у центрі */}
             <div className="expense-breakdown__center">
+
               <span className="expense-breakdown__total">
-                {formatMoney(totalExpenses)}
+                {totalExpenses.toLocaleString('uk-UA')} ₴
               </span>
-              <span className="expense-breakdown__subtitle">Витрати</span>
+
+              <span className="expense-breakdown__subtitle">
+                Витрати
+              </span>
+
             </div>
+
           </div>
 
-          {/* Права частина: список категорій із кольоровою крапкою та точною сумою */}
+          {/* Список категорій і сум */}
           <ul className="expense-breakdown__list">
+
             {segments.map((item) => (
-              <li key={item.name} className="expense-breakdown__item">
+              <li
+                key={item.name}
+                className="expense-breakdown__item"
+              >
+
                 <span className="expense-breakdown__cat">
+
                   <span
                     className="expense-breakdown__dot"
                     style={{ backgroundColor: item.color }}
                   />
+
                   {item.name}
+
                 </span>
 
                 <span className="expense-breakdown__amount">
                   {formatMoney(item.amount)}
                 </span>
+
               </li>
             ))}
+
           </ul>
+
         </div>
+
       )}
+
     </section>
   );
 };
